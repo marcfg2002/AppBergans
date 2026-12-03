@@ -11,8 +11,6 @@ import android.widget.ImageView
 import android.widget.Toast
 import androidx.annotation.Keep
 import androidx.appcompat.app.AlertDialog
-import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
 import androidx.navigation.fragment.findNavController
 import cat.copernic.bergants.databinding.FragmentAfegirAssaigBinding
 import cat.copernic.bergants.databinding.FragmentAfegirNoticiaBinding
@@ -165,16 +163,6 @@ class AfegirAssaig : Fragment() {
     @param contingut contingut de la notificació
      */
     private fun notification(titol:String, contingut:String) {
-        val notification = NotificationCompat.Builder(requireContext(),"1").also{ noti ->
-            noti.setContentTitle(titol)
-            noti.setContentText(contingut)
-            noti.setSmallIcon(R.drawable.logo_bergants)
-        }.build()
-        //Aquest codi està creant un objecte NotificationManagerCompat i utilitza el mètode
-        // "from" per inicialitzar-lo amb el context actual. A continuació, utilitza el mètode
-        // "notificar" per mostrar una notificació amb un identificador 1 i l'objecte "notificació"
-        // com a contingut.
-        val notificationManageer = NotificationManagerCompat.from(requireContext())
-        notificationManageer.notify(1,notification)
+        Notificacions.mostrar(requireContext(), titol, contingut)
     }
 }

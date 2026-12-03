@@ -4,9 +4,8 @@ import android.view.View
 import android.widget.ProgressBar
 import androidx.annotation.Keep
 import androidx.appcompat.app.AlertDialog
-import androidx.core.content.ContentProviderCompat.requireContext
 import com.google.android.material.snackbar.Snackbar
-import java.util.regex.Pattern
+import android.util.Patterns
 
 @Keep
 class Utilities {
@@ -18,11 +17,9 @@ class Utilities {
         Snackbar.make(this, message, Snackbar.LENGTH_LONG).show()
     }
 
-    var email_Param =
-        Pattern.compile("^[_a-z0-9]+(.[_a-z0-9]+)*@[a-z0-9]+(.[a-z0-9]+)*(.[a-z]{2,4})\$")
-
+    // Validació estàndard d'Android: accepta majúscules, guions i dominis llargs (.com, .barcelona...)
     fun isValidEmail(email: CharSequence?): Boolean {
-        return if (email == null) false else email_Param.matcher(email).matches()
+        return !email.isNullOrBlank() && Patterns.EMAIL_ADDRESS.matcher(email).matches()
     }
 
     //Funcions de la barra de progrés

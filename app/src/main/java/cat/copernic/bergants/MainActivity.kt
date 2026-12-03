@@ -22,7 +22,6 @@ import cat.copernic.bergants.databinding.ActivityMainBinding
 import cat.copernic.bergants.databinding.MytoolbarBinding
 import com.google.android.material.navigation.NavigationView
 import com.google.firebase.auth.FirebaseAuth
-import org.checkerframework.checker.units.qual.m
 
 @Keep
 class MainActivity : AppCompatActivity() {

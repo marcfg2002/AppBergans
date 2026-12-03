@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import cat.copernic.bergants.Membre
 import cat.copernic.bergants.databinding.DisenyMembreBinding
 import cat.copernic.bergants.model.MembreModel
-import coil.api.load
+import coil.load
 import com.google.firebase.storage.FirebaseStorage
 
 @Keep

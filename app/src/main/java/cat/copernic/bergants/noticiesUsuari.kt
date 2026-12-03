@@ -16,7 +16,6 @@ import cat.copernic.bergants.databinding.FragmentNoticiaCanviBinding
 import cat.copernic.bergants.model.NoticiaModel
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-import hotchemi.android.rate.AppRate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -96,14 +95,8 @@ class noticiesUsuari : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         //iniciem el recycler view
         setupRecyclerView()
-        /**Diàleg de ressenya
-         * Mostra el diàleg el primer dia d'instal·lació amb setInstallDays(0)
-         * Un cop l'usuari obre l'aplicació 2 cops aparèix el diàleg setLaunchTimes(2)
-         * Si l'usuari selecciona recordar més tard el diàleg apareixerà el dia següent de seleccionar l'opció.
-         */
-        AppRate.with(requireActivity()).setInstallDays(0).setLaunchTimes(2).setRemindInterval(1).monitor()
-        //Es mostra el diàleg si es compleix alguna de les condicions
-        AppRate.showRateDialogIfMeetsConditions(requireActivity())
+        // Diàleg de ressenya de Google Play (a partir de la segona obertura, com a màxim un cop al dia)
+        ReviewPrompt.onLaunch(requireActivity())
     }
 
     /**

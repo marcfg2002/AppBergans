@@ -1,7 +1,8 @@
 package cat.copernic.bergants
 
-import android.app.NotificationChannel
-import android.app.NotificationManager
+import android.Manifest
+import androidx.activity.result.contract.ActivityResultContracts
+
 import android.content.Context
 import android.content.Intent
 import android.os.Build
@@ -11,15 +12,13 @@ import android.widget.CheckBox
 import androidx.annotation.Keep
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.content.ContextCompat.getSystemService
-import androidx.core.content.ContextCompat.startActivity
 import androidx.lifecycle.lifecycleScope
 import cat.copernic.bergants.databinding.ActivityLoginBinding
 import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.ktx.auth
+import com.google.firebase.auth.auth
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.ktx.Firebase
+import com.google.firebase.Firebase
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
@@ -48,16 +47,14 @@ class Login : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-        createNotificationChannel()
-        setContentView(R.layout.activity_login)
+        Notificacions.crearCanal(this)
+        demanarPermisNotificacions()
         this.supportActionBar!!.hide()
         val user = FirebaseAuth.getInstance().currentUser
 
-        //Inicalitzem els atributs amb els components corresponents a l'id passat per paràmetre
-        loginpage = findViewById(android.R.id.content)
-
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        loginpage = binding.root
 
 
         //Inicialitzem la variable de tipus FirebaseAuth amb una instància d'aquesta classe
@@ -166,34 +163,14 @@ class Login : AppCompatActivity() {
         return correu.isNotEmpty()&&contrasenya.isNotEmpty()
     }
 
-    //Aquest codi defineix una funció anomenada "createNotificationChannel" a Kotlin, que s'utilitza
-    //per crear un canal de notificació en dispositius amb el nivell 26 de l'API d'Android o superior.
-    //La funció primer comprova la versió de l'SDK que està executant el dispositiu, si és superior o
-    // igual a Android 8.0 (nivell API 26), després crea un canal de notificació amb l'ID "1", un nom,
-    // una descripció i un nivell d'importància. El nivell d'importància s'estableix en
-    // "IMPORTANCE_DEFAULT", el que significa que el canal s'utilitza per a notificacions que no són
-    // urgents però que s'han de mostrar a l'usuari. També registra el canal amb el sistema mitjançant
-    // la classe NotificationManager.
-    //Aquesta funció s'utilitza per configurar un canal de notificacions per a l'aplicació, d'aquesta
-    // manera l'aplicació pot enviar notificacions a l'usuari.
-    /**
 
-    Aquesta funció crea un canal de notificació per a l'aplicació, però només en dispositius amb API 26 o superior.
-     */
-    private fun createNotificationChannel() {
-        // Create the NotificationChannel, but only on API 26+ because
-        // the NotificationChannel class is new and not in the support library
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val name = "name"
-            val descriptionText = "descripcion"
-            val importance = NotificationManager.IMPORTANCE_DEFAULT
-            val channel = NotificationChannel("1", name, importance).apply {
-                description = descriptionText
-            }
-            // Register the channel with the system
-            val notificationManager: NotificationManager =
-                getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            notificationManager.createNotificationChannel(channel)
+    // Android 13+ demana permís explícit per mostrar notificacions
+    private val permisNotificacions =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    private fun demanarPermisNotificacions() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !Notificacions.tePermis(this)) {
+            permisNotificacions.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
 }

@@ -15,8 +15,8 @@ import cat.copernic.bergants.databinding.ActivityMainBinding
 import cat.copernic.bergants.databinding.ActivityRecuperarContrasenyaBinding
 import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.ktx.auth
-import com.google.firebase.ktx.Firebase
+import com.google.firebase.auth.auth
+import com.google.firebase.Firebase
 
 @Keep
 class RecuperarContrasenya : AppCompatActivity() {
