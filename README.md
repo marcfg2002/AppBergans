@@ -3,13 +3,12 @@
 Android app to run the day-to-day life of **Bergants**, a *colla castellera* (Catalan human-tower team): rehearsals, performances, members, transport and news, all in one place.
 
 <p>
-  <a href="https://play.google.com/store/apps/details?id=cat.copernic.bergants"><img src="https://img.shields.io/badge/Google_Play-Published-414141?style=for-the-badge&logo=googleplay&logoColor=white" alt="Google Play" /></a>
   <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
   <img src="https://img.shields.io/badge/Firebase-DD2C00?style=for-the-badge&logo=firebase&logoColor=white" alt="Firebase" />
   <img src="https://img.shields.io/badge/Android-SDK_36-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android SDK 36" />
 </p>
 
-> School team project (2022–2023), published on Google Play and later modernized to current Android tooling.
+> School team project (2022–2023), published on Google Play at the time and modernized in 2026 to current Android tooling.
 
 ---
 
@@ -90,7 +89,6 @@ The original 2023 project no longer built with current tools. It was updated to:
 
 ## 🔗 Links
 
-- 📱 [Google Play](https://play.google.com/store/apps/details?id=cat.copernic.bergants)
 - 🎤 [Final presentation](https://docs.google.com/presentation/d/1cwe0DnMGudOVoACV7nG1An8Cb7lyfdDrcbVcJBAp92k/edit?usp=sharing)
 - 🎬 [Promotional video](https://drive.google.com/file/d/1UkoXiKffqM130Sex5cJjaDnf7sHTR8c1/view?usp=sharing)
 - 🦊 [Original team repository (GitLab)](https://git.copernic.cat/galindo.palacio.joan/bergants)
