@@ -163,6 +163,6 @@ class AfegirAssaig : Fragment() {
     @param contingut contingut de la notificació
      */
     private fun notification(titol:String, contingut:String) {
-        Notificacions.mostrar(requireContext(), titol, contingut)
+        if (Avisos.activat(requireContext(), Avisos.Tipus.ASSAJOS)) Notificacions.mostrar(requireContext(), titol, contingut)
     }
 }

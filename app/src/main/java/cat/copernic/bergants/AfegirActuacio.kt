@@ -196,6 +196,6 @@ class AfegirActuacio : Fragment() {
     @param contingut Contingut de la notificació
      */
     private fun notification(titol:String, contingut:String) {
-        Notificacions.mostrar(requireContext(), titol, contingut)
+        if (Avisos.activat(requireContext(), Avisos.Tipus.ACTUACIONS)) Notificacions.mostrar(requireContext(), titol, contingut)
     }
 }

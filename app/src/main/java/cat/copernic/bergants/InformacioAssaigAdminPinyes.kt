@@ -79,6 +79,10 @@ class InformacioAssaigAdminPinyes : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // L'administrador també respon i, tocant els comptadors, veu qui ve ordenat per alçada (pinyes)
+        Assistencia.configurar(this, Assistencia.ASSAJOS, args.currentAssaig.titolAssaig.orEmpty(),
+            binding.botoSiVinc, binding.botoNoVinc, binding.vincText, binding.noVincText, admin = true)
+
         val btnEditarAssaigBinding = requireView().findViewById<Button>(R.id.botoEditarAssaig)
 
         btnEditarAssaigBinding.setOnClickListener {

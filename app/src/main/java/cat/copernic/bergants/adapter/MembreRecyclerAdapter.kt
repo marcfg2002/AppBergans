@@ -17,6 +17,9 @@ class MembreRecyclerAdapter: RecyclerView.Adapter<MembreRecyclerAdapter.ViewHold
     var membres: MutableList<MembreModel> = ArrayList()
     lateinit var context: Context
 
+    /** Acció en tocar un membre (només a la vista de l'administrador). */
+    var alClicar: ((MembreModel) -> Unit)? = null
+
     //constructor de la classe on es passa la font de dades i el context sobre el que es mostrarà
     fun MembreRecyclerAdapter(membreList:MutableList<MembreModel>, contxt: Context){
         this.membres = membreList
@@ -53,24 +56,20 @@ class MembreRecyclerAdapter: RecyclerView.Adapter<MembreRecyclerAdapter.ViewHold
         with(holder){
             with(membres.get(position)){
                 binding.nomMembre.text = this.nomMembre
-                binding.fotoMembre.load(this.fotoMembre)
-
-                 //Monstrar la imatge des de Storage de Firebase
-                 val storageRef = FirebaseStorage.getInstance().reference
-                 val imageRef = storageRef.child("rv/${this.nomMembre}")
-                 imageRef.downloadUrl.addOnSuccessListener { url ->
-                     binding.fotoMembre.load(url)
-                 }.addOnFailureListener {
-                     //mostrar error
-                 }
+                // Foto del membre: es guarda a Storage amb el seu correu (imatge/membre/{correu})
+                binding.fotoMembre.setImageResource(cat.copernic.bergants.R.drawable.f1)
+                val correu = this.correuMembre
+                if (!correu.isNullOrBlank()) {
+                    FirebaseStorage.getInstance().reference.child("imatge/membre/$correu").downloadUrl
+                        .addOnSuccessListener { url -> binding.fotoMembre.load(url) }
+                }
             }
         }
         val item = membres.get(position)
         holder.bind(item)
 
         //estamblim un listener
-        holder.itemView.setOnClickListener {
-        }
+        holder.itemView.setOnClickListener { alClicar?.invoke(item) }
     }
 
     //La funció getItemCount() és responsable de retornar el nombre total d'elements del conjunt de

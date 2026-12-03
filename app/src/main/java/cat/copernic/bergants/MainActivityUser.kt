@@ -65,6 +65,8 @@ class MainActivityUser : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainUserBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        // Avisos de nous assajos, actuacions i notícies mentre l'app està oberta
+        Avisos.escoltar(this)
 
         toolbar = findViewById(R.id.myToolbarUser)
         setSupportActionBar(toolbar)
@@ -82,5 +84,10 @@ class MainActivityUser : AppCompatActivity() {
     override fun onSupportNavigateUp(): Boolean {
         val navController = findNavController(R.id.fragmentContainerViewUser)
         return navController.navigateUp(appBarConfiguration) || super.onSupportNavigateUp()
+    }
+
+    override fun onDestroy() {
+        if (isFinishing) Avisos.aturar()
+        super.onDestroy()
     }
 }

@@ -52,6 +52,10 @@ class membres : Fragment() {
 
             //generem el adapter
             myAdapter.MembreRecyclerAdapter(list_multable,requireActivity())
+            myAdapter.alClicar = { membre ->
+                findNavController().navigate(R.id.action_membres_fragment_to_editarMembre2,
+                    androidx.core.os.bundleOf(editarMembre.ARG_CORREU to membre.correuMembre))
+            }
             //assignem el adapter al RV
             binding.recyclerMembres.adapter = myAdapter
             //}
@@ -157,6 +161,10 @@ class membres : Fragment() {
 
                     //generem el adapter
                     myAdapter.MembreRecyclerAdapter(list_multable,requireActivity())
+            myAdapter.alClicar = { membre ->
+                findNavController().navigate(R.id.action_membres_fragment_to_editarMembre2,
+                    androidx.core.os.bundleOf(editarMembre.ARG_CORREU to membre.correuMembre))
+            }
                     //assignem el adapter al RV
                     binding.recyclerMembres.adapter = myAdapter
                 }

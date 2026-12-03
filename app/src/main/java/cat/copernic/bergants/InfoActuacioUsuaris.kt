@@ -49,4 +49,16 @@ class InfoActuacioUsuaris : Fragment() {
         binding.DataActuacio.setText(args.currentActuacioUser.dataActuacio)
         return binding.root
     }
+
+    /** Assistència (Vinc / No vinc), autocar i cotxes compartits de l'actuació. */
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val titol = args.currentActuacioUser.titolActuacio.orEmpty()
+        Assistencia.configurar(this, Assistencia.ACTUACIONS, titol,
+            binding.botoSiVinc, binding.botoNoVinc, binding.vincText, binding.noVincText, admin = false)
+        binding.iconaAutocar.setOnClickListener { Transport.mostrarAutocar(this, titol) }
+        binding.autocarText.setOnClickListener { Transport.mostrarAutocar(this, titol) }
+        binding.iconaCotxe.setOnClickListener { Transport.mostrarCotxes(this, titol) }
+        binding.cotxeText.setOnClickListener { Transport.mostrarCotxes(this, titol) }
+    }
 }

@@ -1,61 +1,74 @@
 package cat.copernic.bergants
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
 import androidx.annotation.Keep
-
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import com.google.firebase.firestore.SetOptions
 
 /**
- * A simple [Fragment] subclass.
- * Use the [editar_cotxe.newInstance] factory method to
- * create an instance of this fragment.
+ * Permet al conductor modificar o eliminar el seu cotxe d'una actuació.
+ * Els passatgers ja apuntats es mantenen en editar.
  */
 @Keep
 class editar_cotxe : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? =
+        inflater.inflate(R.layout.fragment_editar_cotxe, container, false)
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val titol = arguments?.getString(Transport.ARG_TITOL)
+        val correu = Transport.correuActual()
+        if (titol.isNullOrBlank() || correu == null) {
+            findNavController().popBackStack()
+            return
         }
-    }
+        // Només el conductor pot editar el seu cotxe
+        val ref = Transport.cotxes(titol).document(correu)
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_editar_cotxe, container, false)
-    }
+        FormulariCotxe.carregarMembre(correu, view.findViewById<TextView>(R.id.nomUsuari), view.findViewById<ImageView>(R.id.imgMembre))
+        val formulari = FormulariCotxe(view)
+        ref.get().addOnSuccessListener { doc -> if (doc.exists() && view.isAttachedToWindow) formulari.carregar(doc) }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment editar_cotxe.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            editar_cotxe().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
+        view.findViewById<Button>(R.id.editar).apply {
+            setText(R.string.guardar)
+            setOnClickListener { boto ->
+                val dades = formulari.llegir() ?: return@setOnClickListener
+                boto.isEnabled = false
+                ref.set(dades, SetOptions.merge())
+                    .addOnSuccessListener {
+                        context?.let { c -> Toast.makeText(c, R.string.cotxe_guardat, Toast.LENGTH_SHORT).show() }
+                        if (isAdded) findNavController().popBackStack()
+                    }
+                    .addOnFailureListener {
+                        boto.isEnabled = true
+                        Transport.error(this@editar_cotxe)
+                    }
             }
+        }
+
+        view.findViewById<ImageView>(R.id.fotoPaperera).setOnClickListener {
+            AlertDialog.Builder(requireContext())
+                .setMessage(R.string.cotxe_eliminar_confirmar)
+                .setPositiveButton(R.string.eliminar) { _, _ ->
+                    ref.delete()
+                        .addOnSuccessListener {
+                            context?.let { c -> Toast.makeText(c, R.string.cotxe_eliminat, Toast.LENGTH_SHORT).show() }
+                            if (isAdded) findNavController().popBackStack()
+                        }
+                        .addOnFailureListener { Transport.error(this) }
+                }
+                .setNegativeButton(R.string.cancelar, null)
+                .show()
+        }
     }
 }

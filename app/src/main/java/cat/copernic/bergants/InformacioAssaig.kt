@@ -51,4 +51,11 @@ class InformacioAssaig : Fragment() {
 
         return binding.root
     }
+
+    /** Assistència (Vinc / No vinc) a l'assaig. */
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        Assistencia.configurar(this, Assistencia.ASSAJOS, args.currentAssaigUser.titolAssaig.orEmpty(),
+            binding.botoSiVinc, binding.botoNoVinc, binding.vincText, binding.noVincText, admin = false)
+    }
 }

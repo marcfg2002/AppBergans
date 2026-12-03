@@ -80,6 +80,8 @@ class afegir_actuacio_bus : Fragment() {
         var placesBus = placesBus.text.toString()
 
         //Afegim l'autocar introduït per l'usuari a l'atribut autocar
+        // Una actuació té un sol autocar per formulari: substituïm en lloc d'acumular
+        autocar.clear()
         autocar.add(BusModel(ubicacioBus, horariBus, placesBus))
 
         return ActuacioBusModel(titolActuacio, dataActuacio, llocActuacio, autocar)
@@ -125,10 +127,10 @@ class afegir_actuacio_bus : Fragment() {
                 dialog.show()
             }
         bd.collection("Actuacions").document(actuacio.titolActuacio).collection("Autocar")//Col.lecció
-            .document(actuacio.autocar.get(+1).ubicacioBus).
-            set(hashMapOf("ubicacioBus" to actuacio.autocar.get(+1).ubicacioBus,
-                "horariBus" to actuacio.autocar.get(+1).horariBus,
-                "placesBus" to actuacio.autocar.get(+1).placesBus)) //Subcol.lecció
+            .document(actuacio.autocar.last().ubicacioBus).
+            set(hashMapOf("ubicacioBus" to actuacio.autocar.last().ubicacioBus,
+                "horariBus" to actuacio.autocar.last().horariBus,
+                "placesBus" to actuacio.autocar.last().placesBus)) //Subcol.lecció
             .addOnSuccessListener {
                 val builder = AlertDialog.Builder(requireContext())
                 builder.setMessage(getString(R.string.actuacioCorrect))
@@ -204,7 +206,6 @@ class afegir_actuacio_bus : Fragment() {
         val btnNoBus = requireView().findViewById<Button>(R.id.autocarBoolean)
 
         btnNoBus.setOnClickListener{
-            llegirDades()
             var actuacio = llegirDades()
             if(actuacio.titolActuacio?.isNotEmpty() == true && actuacio.dataActuacio?.isNotEmpty() == true && actuacio.llocActuacio?.isNotEmpty() == true) {
                 val directions =
@@ -220,7 +221,6 @@ class afegir_actuacio_bus : Fragment() {
         }
 
         botoAfegir.setOnClickListener {
-            llegirDades()
             var actuacio = llegirDades() //Actuacio introduida per l'usuari
             if (actuacio.titolActuacio?.isNotEmpty() == true && actuacio.dataActuacio?.isNotEmpty() == true
                 && actuacio.llocActuacio?.isNotEmpty() == true && ubicacioBus.text.toString().isNotEmpty()

@@ -45,12 +45,25 @@ class Configuracio : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        // Interruptors d'avisos: es guarden al dispositiu
+        listOf(
+            R.id.assajos to Avisos.Tipus.ASSAJOS,
+            R.id.actuacions to Avisos.Tipus.ACTUACIONS,
+            R.id.novetats to Avisos.Tipus.NOVETATS
+        ).forEach { (id, tipus) ->
+            view.findViewById<android.widget.Switch>(id).apply {
+                isChecked = Avisos.activat(requireContext(), tipus)
+                setOnCheckedChangeListener { _, actiu -> Avisos.guardar(requireContext(), tipus, actiu) }
+            }
+        }
+
         botoLogout = view.findViewById(R.id.logout)
         auth= Firebase.auth
 
         botoLogout.setOnClickListener {
 
             //Tanquem la sessió mitjançant el mètode signOut() de la classe FirebaseAuth
+            Avisos.aturar()
             auth.signOut()
             //Tornem a la pàgina de loguin
             requireActivity().run{

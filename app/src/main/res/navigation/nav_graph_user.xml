@@ -82,4 +82,18 @@
         android:name="cat.copernic.bergants.MembresUsuari"
         android:label="@string/membre"
         tools:layout="@layout/fragment_membres_usuari"/>
+
+    <!-- Cotxes compartits d'una actuació (arguments: titolActuacio, cotxeId) -->
+    <fragment
+        android:id="@+id/afegir_cotxe_fragment"
+        android:name="cat.copernic.bergants.AfegirCotxe"
+        android:label="@string/cotxe_afegir_meu" />
+    <fragment
+        android:id="@+id/editar_cotxe_fragment"
+        android:name="cat.copernic.bergants.editar_cotxe"
+        android:label="@string/cotxe_meu" />
+    <fragment
+        android:id="@+id/unirse_cotxe_fragment"
+        android:name="cat.copernic.bergants.UnirseCotxe"
+        android:label="@string/cotxe_unir" />
 </navigation>

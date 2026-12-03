@@ -164,4 +164,41 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/horaAnada" />
 
+    <TextView
+        android:id="@+id/infoTornada"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/MargeAdalt"
+        android:textColor="@color/negre"
+        android:textSize="@dimen/TamanyTextView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/numMinut" />
+
+    <TextView
+        android:id="@+id/llistaPassatgers"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/MargeEsquerra"
+        android:layout_marginTop="@dimen/MargeTextViewUnirse"
+        android:layout_marginEnd="@dimen/MargeEsquerra"
+        android:gravity="center"
+        android:textColor="@color/negre"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/infoTornada" />
+
+    <Button
+        android:id="@+id/botoUnirse"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/MargeAdalt"
+        android:backgroundTint="@color/verdBergant"
+        android:text="@string/cotxe_unir"
+        android:textColor="@color/blanc"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/llistaPassatgers"
+        tools:ignore="TextContrastCheck" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
