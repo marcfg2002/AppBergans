@@ -18,12 +18,14 @@ Android app to run the day-to-day life of **Bergants**, a *colla castellera* (Ca
 | Area | What you can do |
 |---|---|
 | 🔐 **Accounts & roles** | Firebase login, password recovery, and two experiences: **administrator** (manages everything) and **member** (checks and confirms) |
-| 🗓️ **Rehearsals** (*assajos*) | Create, edit and view rehearsals with date, time, place and topic; members answer **"Vinc / No vinc"** |
-| 🎪 **Performances** (*actuacions*) | Create and edit performances, see full details and confirm attendance |
-| 🚌 **Transport** | Coach seats per performance, plus car-sharing: offer your car, edit it or join someone else's |
-| 👥 **Members** | Member directory with photo, contact details, role and the heights used to build the towers (shoulders and hands) |
+| 🗓️ **Rehearsals** (*assajos*) | Create, edit and view rehearsals with date, time, place and topic |
+| ✅ **Attendance** | Members answer **"Vinc / No vinc"** to every rehearsal and performance, with live counts. Admins see who is coming, **sorted by shoulder height** to plan the *pinyes* |
+| 🎪 **Performances** (*actuacions*) | Create and edit performances with an optional coach |
+| 🚌 **Coach** | See the coach's meeting point, time and free seats, and **book or cancel a seat** (never over capacity) |
+| 🚗 **Car-sharing** | Offer your car (meeting point, outbound time, seats and an optional return trip), edit or delete it, and **join or leave** someone else's car |
+| 👥 **Members** | Member directory with photos; admins can add, **edit and delete** members, including the heights used to build the towers (shoulders and hands) |
 | 📰 **News** | News feed for the colla, managed by administrators |
-| 🔔 **Notifications** | Local notifications when new rehearsals, performances or news are added |
+| 🔔 **Alerts** | Notifications for new rehearsals, performances and news while the app is open, each switchable in Settings |
 | ⭐ **Reviews** | Google Play in-app review prompt |
 | 🌍 **Languages** | Catalan, Spanish and English; phone and tablet layouts |
 
@@ -42,6 +44,10 @@ Android app to run the day-to-day life of **Bergants**, a *colla castellera* (Ca
 ```
 app/src/main/java/cat/copernic/bergants/
 ├── *.kt            Activities and fragments (login, rehearsals, performances, members, news, cars…)
+├── Assistencia.kt  "Vinc / No vinc" answers and the admin attendee list
+├── Transport.kt    Coach booking and car-sharing list
+├── FormulariCotxe.kt  Shared form for adding and editing a car
+├── Avisos.kt       Alert preferences and new-content listener
 ├── adapter/        RecyclerView adapters (admin and member versions)
 ├── model/          Data models (rehearsal, performance, member, news, bus…)
 ├── repository/     Firestore access
@@ -58,6 +64,19 @@ Requirements: **Android Studio** (Ladybug or newer) and **JDK 17+**.
 
 The app connects to the colla's Firebase project through `app/google-services.json`. To use your own backend, create a Firebase project with the package name `cat.copernic.bergants` and replace that file.
 
+## 🗄️ Firestore structure
+
+```
+Membres/{email}                         member profile (name, nickname, heights, role, admin…)
+Assajos/{title}                         rehearsal
+Assajos/{title}/Assistencia/{email}     attendance answer
+Actuacions/{title}                      performance
+Actuacions/{title}/Assistencia/{email}  attendance answer
+Actuacions/{title}/Autocar/{stop}       coach: meeting point, time, seats, passengers[]
+Actuacions/{title}/Cotxes/{email}       car: driver, meeting point, times, seats, passengers[]
+Noticies/{title}                        news
+```
+
 ## 🔄 2026 modernization
 
 The original 2023 project no longer built with current tools. It was updated to:
@@ -67,6 +86,7 @@ The original 2023 project no longer built with current tools. It was updated to:
 - Google Play **In-App Review** instead of the discontinued `android-rate` library (JCenter shut down)
 - Runtime **notification permission** on Android 13+
 - Standard Android e-mail validation and manifest clean-up
+- **Finished the features that were left unfinished:** attendance, coach booking, car-sharing, member editing and alert settings
 
 ## 🔗 Links
 
